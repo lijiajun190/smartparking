@@ -1,0 +1,7 @@
+/build/
+/build_*/
+/*.log
+/sdkconfig
+/sdkconfig.old
+/managed_components/
+/tests/build/

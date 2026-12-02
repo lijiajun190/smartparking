@@ -1,0 +1,47 @@
+menu "Smart Parking Gateway"
+    config PARKING_RELEASE_BUILD
+        bool "Use release configuration checks"
+        default n
+        help
+            Require MQTT TLS and reject reserved example server hostnames.
+            Development builds keep UART-only and placeholder test configurations.
+    config PARKING_ENABLE_OTA
+        bool "Enable signed STM32 firmware download and install commands"
+        depends on PARKING_ENABLE_COMMANDS
+        default n
+    config PARKING_OTA_URL
+        string "HTTPS URL of signed F411 package"
+        default ""
+    config PARKING_OTA_PUBLIC_KEY_HEADER
+        string "Optional absolute release public-key header (empty uses common/ota_public_key.h)"
+        default ""
+    config PARKING_ENABLE_COMMANDS
+        bool "Enable remote maintenance commands (configure Broker publisher ACL first)"
+        default n
+    config PARKING_WIFI_SSID
+        string "2.4 GHz hotspot SSID (empty: UART-only mode)"
+        default ""
+    config PARKING_WIFI_PASSWORD
+        string "Hotspot password"
+        default ""
+    config PARKING_MQTT_URI
+        string "MQTT broker URI (empty: disable MQTT)"
+        default ""
+    config PARKING_MQTT_USERNAME
+        string "MQTT username"
+        default ""
+    config PARKING_MQTT_PASSWORD
+        string "MQTT password"
+        default ""
+    config PARKING_DEVICE_ID
+        string "Device ID (letters, digits, underscore, hyphen)"
+        default "parking-f411-01"
+    config PARKING_UART_TX
+        int "UART1 TX GPIO to F411 PA3/RX"
+        range 0 48
+        default 17
+    config PARKING_UART_RX
+        int "UART1 RX GPIO from F411 PA2/TX"
+        range 0 48
+        default 18
+endmenu

@@ -1,0 +1,9 @@
+build
+mx.scratch
+!.settings
+tests/build/
+*.bak
+**/Backup/
+*.log
+**/__pycache__/
+CMakeUserPresets.json
